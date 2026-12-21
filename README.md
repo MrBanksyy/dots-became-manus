@@ -1,30 +1,30 @@
 # dots-became-manus
 
-Skill independente de pesquisa e execução universal (V3), inspirada em fluxos de trabalho de agentes como o Manus e no padrão de planejamento persistente do projeto [Planning with Files](https://github.com/OthmanAdi/planning-with-files).
+An independent universal research and execution skill (V3), inspired by agent workflows such as Manus and the persistent planning pattern of [Planning with Files](https://github.com/OthmanAdi/planning-with-files).
 
-A proposta é coordenar pesquisa, ferramentas, verificação de evidências, análise de dados e retomada de tarefas usando recursos já disponíveis no agente. O GitHub Codespaces é opcional: pode servir como ambiente remoto para código e arquivos quando houver acesso, necessidade e autorização.
+It coordinates research, tools, evidence verification, data analysis and task resumption using the resources already available to an agent. GitHub Codespaces is optional: it can provide a remote environment for code and files when access, need and authorization are established.
 
-> Projeto independente, sem afiliação oficial com Manus, OpenAI ou GitHub. A skill não reproduz a infraestrutura desses produtos nem concede credenciais ou acesso a ferramentas.
+> Independent project, not affiliated with Manus, OpenAI or GitHub. This skill does not reproduce their infrastructure or provide credentials or tool access.
 
-## Funcionalidades
+## Features
 
-- Planejamento por objetivo, critérios de aceitação e etapas verificáveis.
-- Seleção dinâmica de ferramentas e skills especializadas, conforme a pesquisa.
-- Coleta de fontes, recuperação por caminhos legítimos e auditoria de evidências.
-- Processamento de dados, execução de scripts e validação de resultados.
-- Memória de trabalho com `task_plan.md`, `findings.md` e `progress.md`.
-- Retomada de tarefas e controle de custos e do desligamento de ambientes remotos.
-- Modo rápido para questões simples, sem infraestrutura desnecessária.
+- Goal-driven planning with observable acceptance criteria and verifiable steps.
+- Dynamic selection of specialized tools and skills according to the research question.
+- Source collection, legitimate fallback routes and evidence auditing.
+- Data processing, script execution and result validation.
+- Working memory through `task_plan.md`, `findings.md` and `progress.md`.
+- Task resumption, cost controls and confirmed shutdown of remote environments.
+- Quick mode for simple questions, without unnecessary infrastructure.
 
-## Instalação e uso
+## Installation and use
 
-Use esta pasta em um ambiente que aceite skills no formato `SKILL.md`. Mantenha `scripts/verify_plan.py` junto à skill se o ambiente permitir executar scripts. A integração de Codespaces é opcional e exige acesso autorizado ao GitHub. A disponibilidade das ferramentas e de skills personalizadas pode variar entre produtos, planos e sessões.
+Place this directory in an environment supporting skills in the `SKILL.md` format. Keep `scripts/verify_plan.py` alongside the skill if the environment allows script execution. Codespaces integration is optional and requires authorized GitHub access. Available tools and support for custom skills vary by product, plan and session.
 
-Em um agente capaz de carregar o arquivo, solicite:
+Ask an agent capable of loading the file:
 
-> Use a skill `dots-became-manus` para investigar este assunto, verificar as evidências, registrar o progresso e produzir uma conclusão fundamentada. Use serviços gratuitos ou já autorizados; não inicie infraestrutura remota sem autorização e limite de consumo.
+> Use the `dots-became-manus` skill to investigate this topic, verify evidence, record progress and produce a supported conclusion. Use free or already authorized services; do not start remote infrastructure without authorization and a consumption limit.
 
-## Estrutura
+## Structure
 
 ```text
 dots-became-manus/
@@ -33,12 +33,18 @@ dots-became-manus/
 └── scripts/verify_plan.py
 ```
 
-O verificador opcional confere a estrutura de um plano concluído. Ele **não** audita a qualidade das evidências, não garante a execução de tarefas e não bloqueia o agente. O script utiliza Python 3 sem bibliotecas externas.
+The optional verifier checks the structure of a completed plan. It **does not** audit evidence quality, guarantee execution or block the agent. The script requires Python 3 and no external dependencies.
 
 ```bash
-python3 scripts/verify_plan.py /caminho/task_plan.md
+python3 scripts/verify_plan.py /path/to/task_plan.md
 ```
 
-## Limitações
+The verifier accepts English and legacy Portuguese plan headings and evidence labels.
 
-A skill instrui o agente; não concede ferramentas, navegação, terminal, acesso a dados, memória ou execução autônoma. Recursos indisponíveis devem ser registrados como lacunas, não presumidos. Os resultados dependem dos recursos do ambiente e das fontes obtidas. Não forneça senhas, tokens ou arquivos privados em mensagens ou repositórios públicos. Não deixe máquinas remotas ligadas sem necessidade.
+## Limitations
+
+This skill instructs an agent; it does not grant tools, browsing, terminal access, data access, memory or autonomous execution. Record unavailable capabilities as gaps rather than assuming they exist. Results depend on the environment's resources and the sources obtained. Do not provide passwords, tokens or private files in messages or public repositories. Do not leave remote machines running unnecessarily.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
